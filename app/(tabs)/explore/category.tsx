@@ -14,6 +14,7 @@ import {
 
 import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
+import { randomNumber } from "@/utils/random-number";
 
 import CategoryFooter from "@/components/category-footer";
 
@@ -103,7 +104,7 @@ const Category = () => {
                 contentContainerStyle={{
                     paddingBottom: isLandscape ? 110 : 170,
                 }}
-                keyExtractor={(item) => `${item.strCategory}${Math.random()}`}
+                keyExtractor={(item) => `${item.strCategory}${randomNumber}`}
                 ListHeaderComponent={
                     <>
                         <View className="relative flex-row items-center justify-center">
@@ -188,5 +189,3 @@ const Category = () => {
     );
 };
 export default Category;
-
-export const randomNumber = Math.floor(Math.random() * (999 - 100 + 1)) + 100;

@@ -12,6 +12,7 @@ import {
 
 import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
+import { randomNumber } from "@/utils/random-number";
 
 import CountryCard from "@/components/country-card";
 import SavedMealCard from "@/components/meal-saved-card";
@@ -21,8 +22,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { countries } from "@/constants/countries";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
-
-const randomNumber = Math.random();
 
 type CountryViewProps = {
     showBackButton?: boolean;

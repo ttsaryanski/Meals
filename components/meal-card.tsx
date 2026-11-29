@@ -1,9 +1,11 @@
 import { Link } from "expo-router";
 import { Text, TouchableOpacity } from "react-native";
 
+import { MealDataType } from "@/validators/meals.schema";
+
 import { Image } from "@/utils/expo-image";
 
-type MealCardProps = Meal & {
+type MealCardProps = MealDataType & {
     onPress?: () => void;
 };
 const MealCard = ({

@@ -13,6 +13,9 @@ import {
 
 import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
+import { randomNumber } from "@/utils/random-number";
+
+import { IngredientsArrayType } from "@/validators/meals.schema";
 
 import IngredientCard from "@/components/ingredient-card";
 
@@ -21,8 +24,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { alphabet } from "@/constants/alphabet";
 import { icons } from "@/constants/icons";
 import { images } from "@/constants/images";
-
-const randomNumber = Math.random();
 
 type IngredientViewProps = {
     showBackButton?: boolean;
@@ -39,7 +40,9 @@ const IngredientView = ({
     const { ingredient } = useLocalSearchParams<{
         ingredient: string;
     }>();
-    const [ingredients, setIngredients] = useState<Ingredients>({ meals: [] });
+    const [ingredients, setIngredients] = useState<IngredientsArrayType>({
+        meals: [],
+    });
     const [showScrollToTop, setShowScrollToTop] = useState(false);
     const [selectedLetter, setSelectedLetter] = useState("A");
     const { width, height } = useWindowDimensions();

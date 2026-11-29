@@ -1,18 +1,20 @@
+import { MealDataType } from "@/validators/meals.schema";
+
 type Ingredient = {
     name: string;
     measure: string | null;
 };
 
-export const extractIngredients = (meal: Meal): Ingredient[] => {
+export const extractIngredients = (meal: MealDataType): Ingredient[] => {
     if (!meal) {
         return [];
     }
 
     const ingredients: Ingredient[] = [];
 
-    for (let i = 1; i <= 15; i++) {
-        const name = meal[`strIngredient${i}` as keyof Meal];
-        const measure = meal[`strMeasure${i}` as keyof Meal];
+    for (let i = 1; i <= 20; i++) {
+        const name = meal[`strIngredient${i}` as keyof MealDataType];
+        const measure = meal[`strMeasure${i}` as keyof MealDataType];
 
         if (name) {
             ingredients.push({

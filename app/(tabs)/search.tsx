@@ -14,6 +14,8 @@ import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
 import { trendServices } from "@/services/trendServices";
 
+import { MealsArrayType } from "@/validators/meals.schema";
+
 import MealCard from "@/components/meal-card";
 import SearchBar from "@/components/search-bar";
 
@@ -29,7 +31,9 @@ const Search = () => {
     const isLandscape = width > height;
 
     const [query, setQuery] = useState("");
-    const [searchResults, setSearchResults] = useState<Meals | null>(null);
+    const [searchResults, setSearchResults] = useState<MealsArrayType | null>(
+        null,
+    );
     const [searchLoading, setSearchLoading] = useState(false);
     const [searchError, setSearchError] = useState<Error | null>(null);
     const [isFirstLetterSearch, setIsFirstLetterSearch] = useState(false);
@@ -135,7 +139,7 @@ const Search = () => {
                         onPress={() =>
                             handleMealPress({
                                 title: item.strMeal,
-                                meal_id: Number(item.idMeal),
+                                meal_id: item.idMeal,
                                 img_url: item.strMealThumb,
                             })
                         }

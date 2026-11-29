@@ -1,5 +1,10 @@
 import { api } from "@/utils/requester";
 
+import {
+    TrendingMealDataType,
+    trendingMealsArraySchema,
+} from "../validators/meals.schema";
+
 const host = `${process.env.EXPO_PUBLIC_TRENDING_API_URL}`;
 
 const endPoints = {
@@ -7,11 +12,15 @@ const endPoints = {
     increment: `${host}/increment`,
 };
 
-async function getTrending(): Promise<TrendingMeal[]> {
-    const response = await api.get<TrendingMeal[]>(endPoints.trend);
-    const trendingMeals = Array.isArray(response) ? response : [];
+async function getTrending(): Promise<TrendingMealDataType[]> {
+    const response = await api.get(endPoints.trend);
 
-    return trendingMeals;
+    const parsedResponse = trendingMealsArraySchema.safeParse(response);
+    if (!parsedResponse.success) {
+        throw new Error("Invalid trending meals data");
+    }
+
+    return parsedResponse.data;
 }
 
 async function incrementCount(data: IncrementCountData): Promise<void> {

@@ -19,9 +19,9 @@ export const saveLocalMeal = async (
     return newMeal;
 };
 
-export const deleteLocalMeal = async (id: number): Promise<void> => {
+export const deleteLocalMeal = async (id: string): Promise<void> => {
     const meals = await getLocalSavedMeals();
-    const filtered = meals.filter((meal) => meal.meal_id !== id);
+    const filtered = meals.filter((meal) => meal.meal_id != id);
     await AsyncStorage.setItem(MEALS_KEY, JSON.stringify(filtered));
 };
 

@@ -11,10 +11,12 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { IngredientDataType } from "@/validators/meals.schema";
+
 import { Image } from "@/utils/expo-image";
 import { AntDesign, Ionicons } from "@expo/vector-icons";
 
-type IngredientCardProps = Ingredient & {
+type IngredientCardProps = IngredientDataType & {
     onPress?: () => void;
 };
 const IngredientCard = ({

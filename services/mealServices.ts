@@ -1,5 +1,17 @@
 import { api } from "@/utils/requester";
 
+import {
+    CategoriesArrayType,
+    IngredientsArrayType,
+    MealsArrayType,
+    SimpleCategoriesArrayType,
+    mealsArraySchema,
+    parseCategoriesArray,
+    parseIngredientsArray,
+    parseMealsArray,
+    parseSimpleCategoryArray,
+} from "@/validators/meals.schema";
+
 export const host = `${process.env.EXPO_PUBLIC_BASE_URL}/${process.env.EXPO_PUBLIC_API_KEY}`;
 
 const endPoints = {
@@ -18,88 +30,79 @@ const endPoints = {
     listCategories: `${host}/categories.php`,
 };
 
-async function getRandom() {
-    const response = await api.get<Meals>(endPoints.random);
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function getRandom(): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.random);
 
-    return { meals };
+    return parseMealsArray(response);
 }
 
-async function getLatest() {
-    const response = await api.get<Meals>(endPoints.latest);
-    const meals = Array.isArray(response.meals) ? response.meals : [];
-    return { meals };
+async function getLatest(): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.latest);
+
+    return parseMealsArray(response);
 }
 
-async function searchByName(query: string) {
-    const response = await api.get<Meals>(endPoints.searchByName(query));
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function searchByName(query: string): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.searchByName(query));
 
-    return { meals };
+    return parseMealsArray(response);
 }
 
-async function searchByFirstLetter(letter: string) {
-    const response = await api.get<Meals>(
-        endPoints.searchByFirstLetter(letter),
-    );
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function searchByFirstLetter(letter: string): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.searchByFirstLetter(letter));
 
-    return { meals };
+    return parseMealsArray(response);
 }
 
-async function getDetails(query: string) {
-    const response = await api.get<Meals>(endPoints.detailsById(query));
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function getDetails(query: string): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.detailsById(query));
 
-    return { meals };
+    const parsedResponse = mealsArraySchema.safeParse(response);
+    if (!parsedResponse.success) {
+        throw new Error("Invalid meal details data");
+    }
+
+    return parsedResponse.data;
 }
 
-async function filterByCountry(type: string) {
-    const response = await api.get<Meals>(endPoints.filterByCountry(type));
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function filterByCountry(type: string): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.filterByCountry(type));
 
-    return { meals };
+    return parseMealsArray(response);
 }
 
-async function filterByCategory(category: string) {
-    const response = await api.get<Meals>(endPoints.filterByCategory(category));
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function filterByCategory(category: string): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.filterByCategory(category));
 
-    return { meals };
+    return parseMealsArray(response);
 }
 
-async function filterByIngredient(ingredient: string) {
-    const response = await api.get<Meals>(
-        endPoints.filterByIngredient(ingredient),
-    );
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function filterByIngredient(ingredient: string): Promise<MealsArrayType> {
+    const response = await api.get(endPoints.filterByIngredient(ingredient));
 
-    return { meals };
+    return parseMealsArray(response);
 }
 
-async function getIngredientList(option: string) {
-    const response = await api.get<Ingredients>(endPoints.listOptions(option));
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function getIngredientList(
+    option: string,
+): Promise<IngredientsArrayType> {
+    const response = await api.get(endPoints.listOptions(option));
 
-    return { meals };
+    return parseIngredientsArray(response);
 }
 
-async function getSympleCategoryList(option: string) {
-    const response = await api.get<SympleCategoryList>(
-        endPoints.listOptions(option),
-    );
-    const meals = Array.isArray(response.meals) ? response.meals : [];
+async function getSympleCategoryList(
+    option: string,
+): Promise<SimpleCategoriesArrayType> {
+    const response = await api.get(endPoints.listOptions(option));
 
-    return { meals };
+    return parseSimpleCategoryArray(response);
 }
 
-async function listCategories() {
-    const response = await api.get<Categories>(endPoints.listCategories);
-    const categories = Array.isArray(response.categories)
-        ? response.categories
-        : [];
+async function listCategories(): Promise<CategoriesArrayType> {
+    const response = await api.get(endPoints.listCategories);
 
-    return { categories };
+    return parseCategoriesArray(response);
 }
 
 export const mealServices = {

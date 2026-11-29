@@ -9,7 +9,8 @@
             "@/services/*": ["./services/*"],
             "@/constants/*": ["./constants/*"],
             "@/hooks/*": ["./hooks/*"],
-            "@/components/*": ["./components/*"]
+            "@/components/*": ["./components/*"],
+            "@/validators/*": ["./validators/*"]
         }
     },
     "include": [

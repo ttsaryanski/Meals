@@ -25,6 +25,7 @@ import {
     getLocalSavedMeals,
     saveLocalMeal,
 } from "@/utils/storage";
+import type { MealDataType } from "@/validators/meals.schema";
 
 import { AntDesign, Feather, Ionicons } from "@expo/vector-icons";
 
@@ -45,10 +46,9 @@ const Details = () => {
             getLocalSavedMeals(),
         ]);
 
-        const mealId = Number(id);
         return {
             detailsResponse,
-            isSaved: savedMeals.some((meal) => meal.meal_id === mealId),
+            isSaved: savedMeals.some((meal) => meal.meal_id == id),
         };
     });
 
@@ -58,7 +58,7 @@ const Details = () => {
         }
     }, [data]);
 
-    const details: Meal | undefined = data?.detailsResponse.meals?.[0];
+    const details: MealDataType | undefined = data?.detailsResponse.meals[0];
     const ingredients = details ? extractIngredients(details) : [];
     const countryFlag = countries.find(
         (item) => item.label === details?.strCountry,
@@ -93,14 +93,12 @@ const Details = () => {
             return;
         }
 
-        const mealId = Number(details.idMeal);
-
         if (isSaved) {
-            await deleteLocalMeal(mealId);
+            await deleteLocalMeal(details.idMeal);
             setIsSaved(false);
         } else {
             await saveLocalMeal({
-                meal_id: mealId,
+                meal_id: details.idMeal,
                 title: details.strMeal,
                 img_url: details.strMealThumb ?? "",
             });
@@ -154,7 +152,7 @@ const Details = () => {
                         className="mt-10 self-center"
                     />
                 ) : error && !data ? (
-                    <Text className="text-red-800 text-center mt-10">
+                    <Text className="text-red-800 text-center mt-40">
                         Error: {error?.message}
                     </Text>
                 ) : (

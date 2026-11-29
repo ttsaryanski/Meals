@@ -13,6 +13,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
 
+import { CategoryDataType } from "@/validators/meals.schema";
+
 import { Image } from "@/utils/expo-image";
 
 interface FooterProps {
@@ -30,7 +32,7 @@ const CategoryFooter = ({ category, isLandscape }: FooterProps) => {
     }, [category, refetch]);
 
     const details = data?.categories?.find(
-        (item: Category) => item.strCategory === category,
+        (item: CategoryDataType) => item.strCategory === category,
     );
 
     if (loading && !details)

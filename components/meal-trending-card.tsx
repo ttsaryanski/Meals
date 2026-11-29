@@ -3,6 +3,8 @@ import { Link } from "expo-router";
 import React from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 
+import { TrendingMealDataType } from "../validators/meals.schema";
+
 import { Image } from "@/utils/expo-image";
 
 import { images } from "@/constants/images";
@@ -10,7 +12,7 @@ import { images } from "@/constants/images";
 const CompatibleMaskedView = MaskedView as unknown as React.ComponentType<any>;
 
 interface TrendingCardProps {
-    meal: TrendingMeal;
+    meal: TrendingMealDataType;
     index: number;
 }
 const TrendingMealCard = ({
