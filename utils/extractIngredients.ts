@@ -1,4 +1,4 @@
-import { MealDataType } from "@/validators/meals.schema";
+import type { MealDataType } from "@/validators/meals.schema";
 
 type Ingredient = {
     name: string;

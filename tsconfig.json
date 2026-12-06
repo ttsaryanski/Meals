@@ -10,7 +10,9 @@
             "@/constants/*": ["./constants/*"],
             "@/hooks/*": ["./hooks/*"],
             "@/components/*": ["./components/*"],
-            "@/validators/*": ["./validators/*"]
+            "@/validators/*": ["./validators/*"],
+            "@/contexts/*": ["./contexts/*"],
+            "@/interfaces/*": ["./interfaces/*"]
         }
     },
     "include": [

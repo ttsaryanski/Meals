@@ -1,11 +1,14 @@
+import SeasonEffects from "@/components/season-effects";
 import { Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
+
+import { EffectsProvider } from "@/contexts/EffectsContext";
 
 import "./global.css";
 
 export default function RootLayout() {
     return (
-        <>
+        <EffectsProvider>
             <StatusBar hidden />
 
             <Stack>
@@ -36,6 +39,8 @@ export default function RootLayout() {
                     options={{ headerShown: false }}
                 />
             </Stack>
-        </>
+
+            <SeasonEffects />
+        </EffectsProvider>
     );
 }

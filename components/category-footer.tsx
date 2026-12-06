@@ -13,7 +13,8 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
 
-import { CategoryDataType } from "@/validators/meals.schema";
+import type { MealInfoProps } from "@/interfaces/interfaces";
+import type { CategoryDataType } from "@/validators/meals.schema";
 
 import { Image } from "@/utils/expo-image";
 

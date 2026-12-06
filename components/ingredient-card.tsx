@@ -11,7 +11,8 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-import { IngredientDataType } from "@/validators/meals.schema";
+import type { MealInfoProps } from "@/interfaces/interfaces";
+import type { IngredientDataType } from "@/validators/meals.schema";
 
 import { Image } from "@/utils/expo-image";
 import { AntDesign, Ionicons } from "@expo/vector-icons";

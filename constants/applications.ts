@@ -1,3 +1,5 @@
+import type { App } from "@/interfaces/interfaces";
+
 export const applications: App[] = [
     {
         id: "1",

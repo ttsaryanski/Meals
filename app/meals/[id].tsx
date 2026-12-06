@@ -14,6 +14,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import useFetch from "@/hooks/useFetch";
+import type { MealInfoProps } from "@/interfaces/interfaces";
 import { mealServices } from "@/services/mealServices";
 import { Image } from "@/utils/expo-image";
 import {

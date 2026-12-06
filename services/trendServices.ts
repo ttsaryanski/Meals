@@ -1,11 +1,12 @@
 import { api } from "@/utils/requester";
 
+import type { IncrementCountData } from "@/interfaces/interfaces";
 import {
     TrendingMealDataType,
     trendingMealsArraySchema,
-} from "../validators/meals.schema";
+} from "@/validators/meals.schema";
 
-const host = `${process.env.EXPO_PUBLIC_TRENDING_API_URL}`;
+const host = `${process.env.EXPO_PUBLIC_TRENDING_API_URL}/meals`;
 
 const endPoints = {
     trend: `${host}/top`,

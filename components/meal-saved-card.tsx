@@ -1,3 +1,4 @@
+import type { SavedMeal } from "@/interfaces/interfaces";
 import { Link } from "expo-router";
 import { Text, TouchableOpacity } from "react-native";
 

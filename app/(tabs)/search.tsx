@@ -14,7 +14,8 @@ import useFetch from "@/hooks/useFetch";
 import { mealServices } from "@/services/mealServices";
 import { trendServices } from "@/services/trendServices";
 
-import { MealsArrayType } from "@/validators/meals.schema";
+import type { IncrementCountData } from "@/interfaces/interfaces";
+import type { MealsArrayType } from "@/validators/meals.schema";
 
 import MealCard from "@/components/meal-card";
 import SearchBar from "@/components/search-bar";

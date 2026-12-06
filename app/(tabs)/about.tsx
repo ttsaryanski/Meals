@@ -12,6 +12,8 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { useEffects } from "@/contexts/EffectsContext";
+
 import {
     AntDesign,
     Feather,
@@ -27,12 +29,13 @@ import { images } from "@/constants/images";
 import { versions } from "@/constants/versions";
 
 const About = () => {
+    const { isSessionActive, isEffectEnabled, toggleEffect } = useEffects();
     const { width, height } = useWindowDimensions();
     const isLandscape = width > height;
     const [modalReleaseVisible, setModalReleaseVisible] = useState(false);
-    const insetsRelease = useSafeAreaInsets();
     const [modalAppsVisible, setModalAppsVisible] = useState(false);
-    const insetsApps = useSafeAreaInsets();
+    const [modalEffectsSettings, setModalEffectsSettings] = useState(false);
+    const insetsRelease = useSafeAreaInsets();
 
     const shareApp = async () => {
         try {
@@ -64,10 +67,92 @@ const About = () => {
                         : { paddingBottom: 40 }),
                 }}
             >
-                <Image
-                    source={icons.logo}
-                    className="w-12 h-12 my-12 mx-auto"
-                />
+                <View className="relative flex-row items-center justify-center">
+                    {isSessionActive && (
+                        <>
+                            <Pressable
+                                onPress={() => setModalEffectsSettings(true)}
+                                className="absolute left-0 p-3 mt-10"
+                            >
+                                <FontAwesome6
+                                    name="user-gear"
+                                    size={24}
+                                    color="#A8B5DB"
+                                />
+                            </Pressable>
+                            <Modal
+                                visible={modalEffectsSettings}
+                                statusBarTranslucent
+                                navigationBarTranslucent
+                                onRequestClose={() =>
+                                    setModalEffectsSettings(
+                                        !modalEffectsSettings,
+                                    )
+                                }
+                            >
+                                <View
+                                    className="flex-1 bg-dark-100 items-center p-2"
+                                    style={{
+                                        paddingTop: insetsRelease.top,
+                                        paddingBottom: insetsRelease.bottom,
+                                    }}
+                                >
+                                    <Pressable
+                                        onPress={() => {
+                                            toggleEffect(!isEffectEnabled);
+                                        }}
+                                        className={`flex-row items-center my-8 px-2 pb-5 border-b border-light-200 ${isLandscape ? "w-[80%]" : ""}`}
+                                    >
+                                        {isEffectEnabled ? (
+                                            <AntDesign
+                                                name="eye"
+                                                size={24}
+                                                color="#A8B5DB"
+                                            />
+                                        ) : (
+                                            <AntDesign
+                                                name="eye-invisible"
+                                                size={24}
+                                                color="#A8B5DB"
+                                            />
+                                        )}
+
+                                        <Text className="flex-1 text-lg text-light-200 font-bold ml-4 mr-10">
+                                            On/Off animation effects
+                                        </Text>
+
+                                        <AntDesign
+                                            name="caret-right"
+                                            size={24}
+                                            color="#A8B5DB"
+                                            className="ml-auto mr-2"
+                                        />
+                                    </Pressable>
+
+                                    <Pressable
+                                        onPress={() =>
+                                            setModalEffectsSettings(
+                                                !modalEffectsSettings,
+                                            )
+                                        }
+                                        className="my-4 bg-transparent p-3 rounded-full"
+                                    >
+                                        <AntDesign
+                                            name="close-circle"
+                                            size={24}
+                                            color="#A8B5DB"
+                                        />
+                                    </Pressable>
+                                </View>
+                            </Modal>
+                        </>
+                    )}
+
+                    <Image
+                        source={icons.logo}
+                        className="w-12 h-12 mt-12 mb-1"
+                    />
+                </View>
 
                 <View className="flex-row items-center my-8 pb-5 border-b border-light-200">
                     <Image source={images.logo} className="w-14 h-14" />
@@ -259,8 +344,8 @@ const About = () => {
                     <View
                         className={`flex-1 bg-dark-100 items-center py-2 ${isLandscape ? "px-16" : "px-2"}`}
                         style={{
-                            paddingTop: insetsApps.top,
-                            paddingBottom: insetsApps.bottom,
+                            paddingTop: insetsRelease.top,
+                            paddingBottom: insetsRelease.bottom,
                         }}
                     >
                         <Text className="text-lg text-light-200 font-bold my-4">

@@ -1,4 +1,11 @@
+import type { Version } from "@/interfaces/interfaces";
+
 export const versions: Version[] = [
+    {
+        id: "4",
+        version: "1.0.3",
+        notes: ["Add season effects.", "Fixed minor bugs."],
+    },
     {
         id: "3",
         version: "1.0.2",
